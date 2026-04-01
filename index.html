@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Movie Explorer</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#ec4899',
+            periwinkle: '#8b9cf7',
+            lavender: '#c4b5fd'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .animate-fadeIn { animation: fadeIn 0.3s ease; }
+  </style>
+</head>
+
+<body class="bg-white dark:bg-black text-gray-900 dark:text-gray-200 transition">
+
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-50 backdrop-blur-md bg-white/70 dark:bg-black/60 border-b border-gray-300 dark:border-gray-800 flex justify-between items-center px-6 py-4">
+    
+    <h1 class="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary via-periwinkle to-lavender">
+      🎬 Movie Explorer
+    </h1>
+
+    <div class="flex gap-3 items-center">
+      <input id="search" type="text" placeholder="Search movies..."
+        class="px-4 py-2 rounded-full bg-gray-200 dark:bg-gray-900 text-black dark:text-white placeholder-gray-500 outline-none focus:ring-2 focus:ring-primary transition w-40 sm:w-64"/>
+
+      <button id="themeToggle" class="px-3 py-2 rounded-full bg-gradient-to-r from-primary to-lavender text-white">
+        🌙
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="relative h-[60vh] flex items-end p-6 bg-cover bg-center"
+    style="background-image: url('https://image.tmdb.org/t/p/original/9Gtg2DzBhmYamXBS1hKAhiwbBKS.jpg');">
+
+    <div class="bg-gradient-to-t from-black via-black/70 to-transparent absolute inset-0"></div>
+
+    <div class="relative z-10 max-w-xl">
+      <h2 class="text-3xl sm:text-5xl font-bold mb-2 text-white">Featured Movie</h2>
+      <p class="text-gray-300 text-sm sm:text-base">
+        Discover trending movies, explore genres, and find your next obsession.
+      </p>
+    </div>
+  </section>
+
+  <!-- Rows -->
+  <div class="p-5 space-y-10">
+
+    <div>
+      <h2 class="text-xl font-bold mb-3 text-primary">🔥 Popular</h2>
+      <div id="popular" class="flex gap-4 overflow-x-auto scrollbar-hide pb-2"></div>
+    </div>
+
+    <div>
+      <h2 class="text-xl font-bold mb-3 text-periwinkle">🦇 Batman</h2>
+      <div id="batman" class="flex gap-4 overflow-x-auto scrollbar-hide pb-2"></div>
+    </div>
+
+    <div>
+      <h2 class="text-xl font-bold mb-3 text-lavender">🎭 Action</h2>
+      <div id="action" class="flex gap-4 overflow-x-auto scrollbar-hide pb-2"></div>
+    </div>
+
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50">
+
+    <div class="bg-white dark:bg-gray-900 rounded-xl max-w-lg w-[90%] p-5 relative animate-fadeIn">
+
+      <button id="closeModal" class="absolute top-3 right-3 text-black dark:text-white text-xl">&times;</button>
+
+      <div id="modalBody"></div>
+
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script type="module" src="src\main.js"></script>
+</body>
+</html>
